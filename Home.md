@@ -1,4 +1,4 @@
-[![PnKSN4.png](https://s1.ax1x.com/2018/07/10/PnKSN4.png)](https://imgchr.com/i/PnKSN4)  
+
 emmmm  
 todo  
   
@@ -17,5 +17,5 @@ todo
 
 
 # 咕咕咕咕咕咕咕
-
-
+  
+[![PnKSN4.png](https://s1.ax1x.com/2018/07/10/PnKSN4.png)](https://imgchr.com/i/PnKSN4)  
