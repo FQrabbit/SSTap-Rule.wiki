@@ -4,6 +4,8 @@
 
 [【SocksCap64】](https://www.sockscap64.com/zh-hans/homepage/)←地址
 
+有人说要无修改版的原版sstap，这里分享[谷歌网盘](https://drive.google.com/drive/folders/1DeqEl788CYfJR6OFZTS1Gh_cHTxABbOG?usp=sharing)上，有需要的可以自己去下载
+
 emmmm  
 todo  
   
