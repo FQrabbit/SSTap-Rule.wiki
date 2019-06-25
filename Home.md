@@ -1,7 +1,5 @@
 推荐在使用[SSTap](https://www.sockscap64.com/zh-hans/sstap/)之前，先尝试使用同作者的一款```SocksCap64```来代理游戏
 
-**或者使用开源工具 [Netch 游戏加速工具](https://github.com/NetchX/Netch)，支持进程级加速，不需要 IP 规则，支持ss/ssr v2ray 很方便**
-
 如果```SocksCap64```无法代理您的游戏，在找本项目里是否存在你需要代理的游戏规则，如果没有，可以提交Issues请求网友们维护这个游戏的规则
 
 [【SocksCap64】](https://www.sockscap64.com/zh-hans/homepage/)←地址
