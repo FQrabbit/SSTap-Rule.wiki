@@ -1,28 +1,57 @@
-推荐在使用[SSTap](https://www.sockscap64.com/zh-hans/sstap/)之前，先尝试使用同作者的一款```SocksCap64```来代理游戏
+> 目前来说，SStap无法解决NAT问题。如果游戏里会有提示NAT类型严格的话，说明此游戏不适用于使用SStap进行加速。也有些游戏采用P2P方式进行联机，一般为某玩家作为房间主机，其余玩家通过与房主间建立连接来进行游戏。继续使用SStap前请知悉。而[Netch]( https://github.com/NetchX/Netch)则能解决以上问题。
+>
+> 选择使用SStap这种基于ip地址对游戏进行代理，还是使用基于游戏进程进行代理的Netch，亦或者选择商用加速器，悉听尊便。
 
-如果```SocksCap64```无法代理您的游戏，在找本项目里是否存在你需要代理的游戏规则，如果没有，可以提交Issues请求网友们维护这个游戏的规则
+> **SStap版本：1.0.9.7**
 
-[【SocksCap64】](https://www.sockscap64.com/zh-hans/homepage/)←地址
+# 手动编写rules
 
-有人说要无修改版的原版sstap，这里分享[谷歌网盘](https://drive.google.com/drive/folders/1DeqEl788CYfJR6OFZTS1Gh_cHTxABbOG?usp=sharing)上，有需要的可以自己去下载
+SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范，一个rules文件应使用` (游戏完整英文名，首字母大写，空格用 - 代替)-(游戏区服)`作为命名，如`League-of-Legends-tw.rules`。
 
-emmmm  
-todo  
-  
-计划  
-写一篇教程让大家可以自行的抓包来获取对应的游戏/软件的服务器IP，并记录下来，自行填写路由表使用/贡献到本项目当中  
+## 规则文件说明
 
-`SSTap使用教程`（好像不对 👎  
+规则第一行为规则头。有固定的格式。
 
-`科普路由表` 网上不是有吗(思考  
+> #CSGO(规则英文名),
+>
+> 反恐精英:全球攻势(规则中文名),
+>
+> 0(动作类型 0.代理 1.直连),
+>
+> 0(和上一条相同 动作类型 0.代理 1.直连),
+>
+> 1(未知),0(未知),
+>
+> 1(是否可读写 0.可读写 1.只可读),
+>
+> 0(DNS代理类型 0.自动 1.直连 2.代理),
+>
+> By-AmazingDM(备注)
 
-`更多配套SSTap的使用技巧`  
+其余为路由表。路由表中的每一行为CIDR 地址。以CIDR地址` 222.80.18.0/24 `为例，其中` /24 `为子网前缀长度，这表明该网段下有256个地址。子网前缀长度越小，表明该子网内可用地址越多。
 
-想到什么再补充  
+当你获取到游戏所需要用到的IPV4地址，如`xxx.xxx.xxx.xxx`。（说明： IPv4地址是类似 A.B.C.D 的格式，它是32位，用"."分成四段，用10进制表示 ）。如果游戏仅需要与该地址进行通讯，则建议在地址后加上`/32`构成CIDR地址，表示仅代理该ip，如果获取到的地址前三段都相同，而第四段有变化，则建议将第四段改为`.0/24`构成CIDR地址，表示代理该网段下的256个IPV4地址。（SStap是否对IPV6地址支持，目前并不清楚。）
 
-最后  
+一般来说，获取到单个ip地址就可写为`xxx.xxx.xxx.0/24`。在规则里，并不建议出现小于16的子网前缀长度。
 
 
-# 咕咕咕咕咕咕咕
-  
-[![PnKSN4.png](https://s1.ax1x.com/2018/07/10/PnKSN4.png)](https://imgchr.com/i/PnKSN4)  
+
+参考：[子网掩码](https://colobu.com/2014/11/12/subnet-mask/)
+
+
+
+
+## 相关手动获取游戏ip的教程
+[ 一个自动获取游戏远程ip，并自动写成SSTAP规则文件的脚本。 ]( https://github.com/oooldtoy/SSTAP_ip_crawl_tool#sstap_ip_crawl_tool )(建议优先考虑此工具)
+
+
+[使用 openQPA 进行基于游戏进程的ip地址获取]( https://github.com/NormanBB/N/blob/master/intro.md )
+
+
+[提取加速器规则（超详细）](https://github.com/FQrabbit/SSTap-Rule/blob/master/doc/UU-extract.md)
+
+## 相关链接 
+
+[解决 Steam/Origin/Uplay/微软商店 等平台下载速度慢的问题](https://go2think.com/usbeam-hosts-editor/)
+
+[基于TypeScript实现的开源SSTap](https://github.com/Srar/node-tap)
