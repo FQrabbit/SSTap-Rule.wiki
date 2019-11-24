@@ -8,7 +8,19 @@
 
 SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范，一个rules文件应使用` (游戏完整英文名，首字母大写，空格用 - 代替)-(游戏区服)`作为命名，如`League-of-Legends-tw.rules`。
 
+![]( https://raw.githubusercontent.com/FQrabbit/SSTap-Rule/master/doc/rules-example.jpg )
+
+
+
 ## 规则文件说明
+
+
+
+<img src=" https://raw.githubusercontent.com/FQrabbit/SSTap-Rule/master/doc/rules-example-2.jpg"  />
+
+
+
+规则文件可用文本编辑器打开。
 
 规则第一行为规则头。有固定的格式。
 
@@ -28,13 +40,13 @@ SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范�
 >
 > By-AmazingDM(备注)
 
-其余为路由表。路由表中的每一行为CIDR 地址。以CIDR地址` 222.80.18.0/24 `为例，其中` /24 `为子网前缀长度，这表明该网段下有256个地址。子网前缀长度越小，表明该子网内可用地址越多。
+其余为路由表。路由表中的每一行为CIDR 地址。以CIDR地址` 222.80.18.0/24 `为例，`222.80.18.0` 为一个网段，` /24 `为子网前缀长度，这表明该网段下有256个地址。子网前缀长度越小，表明该子网内可用地址越多。
 
 当你获取到游戏所需要用到的IPV4地址，如`xxx.xxx.xxx.xxx`。（说明： IPv4地址是类似 A.B.C.D 的格式，它是32位，用"."分成四段，用10进制表示 ）。如果游戏仅需要与该地址进行通讯，则建议在地址后加上`/32`构成CIDR地址，表示仅代理该ip，如果获取到的地址前三段都相同，而第四段有变化，则建议将第四段改为`.0/24`构成CIDR地址，表示代理该网段下的256个IPV4地址。（SStap是否对IPV6地址支持，目前并不清楚。）
 
 一般来说，获取到单个ip地址就可写为`xxx.xxx.xxx.0/24`。在规则里，并不建议出现小于16的子网前缀长度。
 
-
+文本应保存为Unix格式。规则内CIDR地址应使用排序增强文本易读性。
 
 参考：[子网掩码](https://colobu.com/2014/11/12/subnet-mask/)
 
@@ -49,6 +61,8 @@ SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范�
 
 
 [提取加速器规则（超详细）](https://github.com/FQrabbit/SSTap-Rule/blob/master/doc/UU-extract.md)
+
+
 
 ## 相关链接 
 
