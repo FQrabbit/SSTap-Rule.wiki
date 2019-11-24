@@ -46,7 +46,9 @@ SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范�
 
 一般来说，获取到单个ip地址就可写为`xxx.xxx.xxx.0/24`。在规则里，并不建议出现小于16的子网前缀长度。
 
-文本应保存为Unix格式。规则内CIDR地址应使用排序增强文本易读性。
+文本应保存为Unix格式。规则内CIDR地址应使用排序增强文本易读性，并且同一地址不应多次出现。
+
+向项目发起 pull request 提交自制规则时，应向项目changelog文件写入更新内容，格式仿照文件内容。
 
 参考：[子网掩码](https://colobu.com/2014/11/12/subnet-mask/)
 
@@ -54,6 +56,7 @@ SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范�
 
 
 ## 相关手动获取游戏ip的教程
+
 [ 一个自动获取游戏远程ip，并自动写成SSTAP规则文件的脚本。 ]( https://github.com/oooldtoy/SSTAP_ip_crawl_tool#sstap_ip_crawl_tool )(建议优先考虑此工具)
 
 
