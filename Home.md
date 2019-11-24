@@ -16,7 +16,7 @@ SStap使用以`.rules`作为后缀名的文件以作为规则。为保证规范�
 
 
 
-<img src=" https://raw.githubusercontent.com/FQrabbit/SSTap-Rule/master/doc/rules-example-2.jpg"  />
+![]( https://raw.githubusercontent.com/FQrabbit/SSTap-Rule/master/doc/rules-example-2.jpg )
 
 
 
